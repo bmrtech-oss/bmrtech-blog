@@ -2,8 +2,8 @@
 title: Your AI Agent Passed Every Test. So Why Is Production Down?
 description: A spec constrains one unit of work. It doesn't constrain the system
   that unit lands in. That's what guardrails are for.
-date: 2026-11-15
-draft: true
+date: 2026-11-26
+draft: false
 tags:
   - AI Agents
   - Software Architecture
