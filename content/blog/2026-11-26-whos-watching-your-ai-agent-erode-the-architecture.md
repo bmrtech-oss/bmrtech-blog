@@ -3,7 +3,7 @@ title: Who's Watching Your AI Agent Erode the Architecture?
 description: QA proves the code does what it should. Fitness functions prove the
   system is still the system you designed. In an agent-driven codebase, that's
   the difference between shipping and eroding.
-date: 2026-11-26
+date: 2026-11-28
 draft: false
 tags:
   - Fitness Functions
