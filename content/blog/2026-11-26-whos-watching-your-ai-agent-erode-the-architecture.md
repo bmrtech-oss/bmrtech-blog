@@ -4,7 +4,7 @@ description: QA proves the code does what it should. Fitness functions prove the
   system is still the system you designed. In an agent-driven codebase, that's
   the difference between shipping and eroding.
 date: 2026-11-26
-draft: true
+draft: false
 tags:
   - Fitness Functions
   - Software Architecture
@@ -27,14 +27,16 @@ That gap — between "our tests pass" and "our architecture is intact" — is wh
 
 QA and fitness functions are not two versions of the same thing. They answer different questions, and confusing them is why the gap stays open.
 
-| | QA testing | Fitness function |
-|---|---|---|
+
+|  | QA testing | Fitness function |
+| ------------ | ----------------------------------- | --------------------------------------------------------------------------------- |
 | **Question** | Does this behaviour match the spec? | Does the system still have the property we require? |
 | **Scope** | A feature, a function, a flow | The codebase, the pipeline, the deployed system |
 | **Time** | Pass/fail at a point in time | Guards a property continuously |
 | **Owner** | QA, developers | Architects, platform — in theory |
 | **Catches** | Bugs | Architectural erosion |
 | **Form** | Unit, integration, E2E, exploratory | Dependency rules, complexity ceilings, latency budgets, mutation score, API diffs |
+
 
 A suite can be 94% covered and 100% green while the codebase quietly becomes a ball of mud. Both statements are true simultaneously, and this surprises people — which is the problem. It was never QA's job to check architecture. It was never anyone's.
 
