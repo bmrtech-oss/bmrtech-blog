@@ -105,6 +105,27 @@ header {
 	box-shadow: none;
 	border-bottom-color: var(--accent);
 }
+.site-footer {
+	padding: 1.5rem 1rem;
+	text-align: center;
+	font-family: var(--font-ui);
+	font-size: 0.875rem;
+}
+.site-footer a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	color: var(--text-muted, var(--text-color));
+	text-decoration: none;
+}
+.site-footer a:hover {
+	color: var(--text-color-link);
+	text-decoration: underline;
+}
+.site-footer a:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+}
 
 /* Search clear button: icon instead of text */
 .pagefind-ui__search-clear {
