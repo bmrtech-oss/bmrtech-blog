@@ -1,6 +1,48 @@
 (function () {
 	"use strict";
 
+	var mobileNavToggle = document.querySelector("[data-mobile-nav-toggle]");
+	var primaryNavigation = document.getElementById("primary-navigation");
+	var mobileViewport = window.matchMedia("(max-width: 640px)");
+	var mobileNavigationOpen = false;
+
+	function setMobileNavigationOpen(isOpen, restoreFocus) {
+		mobileNavigationOpen = mobileViewport.matches && isOpen;
+		mobileNavToggle.setAttribute("aria-expanded", String(mobileNavigationOpen));
+		mobileNavToggle.setAttribute("aria-label", mobileNavigationOpen ? "Close navigation" : "Open navigation");
+		mobileNavToggle.title = mobileNavigationOpen ? "Close navigation" : "Open navigation";
+		primaryNavigation.hidden = mobileViewport.matches && !mobileNavigationOpen;
+		if (restoreFocus) mobileNavToggle.focus();
+	}
+
+	if (mobileNavToggle && primaryNavigation) {
+		function updateMobileNavigation() {
+			mobileNavToggle.hidden = !mobileViewport.matches;
+			setMobileNavigationOpen(mobileNavigationOpen);
+		}
+
+		mobileNavToggle.addEventListener("click", function () {
+			setMobileNavigationOpen(!mobileNavigationOpen);
+		});
+		primaryNavigation.addEventListener("click", function (event) {
+			if (event.target.closest && event.target.closest("a[href]")) {
+				setMobileNavigationOpen(false);
+			}
+		});
+		document.addEventListener("click", function (event) {
+			if (mobileNavigationOpen && !primaryNavigation.contains(event.target) && !mobileNavToggle.contains(event.target)) {
+				setMobileNavigationOpen(false);
+			}
+		});
+		document.addEventListener("keydown", function (event) {
+			if (event.key === "Escape" && mobileNavigationOpen) {
+				setMobileNavigationOpen(false, true);
+			}
+		});
+		window.addEventListener("resize", updateMobileNavigation);
+		updateMobileNavigation();
+	}
+
 	var bar = document.getElementById("reading-progress");
 	var toc = document.querySelector(".toc");
 	var tocLinks = toc ? Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]')) : [];
