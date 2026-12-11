@@ -234,7 +234,7 @@
 		setPlaybackState("playing", "Reading article aloud.");
 	});
 	stopButton.addEventListener("click", function () {
-		stopReading("Reading stopped.");
+		stopReading();
 	});
 	window.addEventListener("pagehide", function () {
 		if (isReading) stopReading();

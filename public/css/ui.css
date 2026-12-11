@@ -264,7 +264,7 @@ header {
 }
 .reading-tool-status {
 	max-width: min(24rem, calc(100vw - 2rem));
-	flex-basis: 100%;
+	align-self: center;
 	margin: 0;
 	color: var(--text-muted, var(--text-color));
 	font-size: 0.8125rem;
