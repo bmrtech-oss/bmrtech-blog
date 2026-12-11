@@ -1088,6 +1088,9 @@ html.search-open {
 	header a[href].social-link {
 		margin-left: 0;
 	}
+	header a[href].email-link {
+		display: none;
+	}
 	nav {
 		order: 2;
 		width: 100%;

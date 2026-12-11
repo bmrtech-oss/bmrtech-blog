@@ -19,8 +19,16 @@ class CommentsManager {
 
   renderComments(comments) {
     const container = document.getElementById('comments-container');
+    const count = document.querySelector('[data-comments-count]');
+    const commentCount = Array.isArray(comments) ? comments.length : 0;
 
-    if (!comments || comments.length === 0) {
+    if (count) {
+      count.textContent = commentCount === 0
+        ? 'Be the first to comment'
+        : `${commentCount} ${commentCount === 1 ? 'comment' : 'comments'} · Join in`;
+    }
+
+    if (commentCount === 0) {
       container.innerHTML = '<p class="text-gray-600">No comments yet. Be the first to comment!</p>';
       return;
     }
