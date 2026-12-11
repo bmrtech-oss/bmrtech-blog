@@ -40,7 +40,6 @@ layout: layouts/base.njk
 				<span class="visually-hidden">Stop</span>
 			</button>
 		</div>
-		<p class="reading-tool-status" data-speech-status role="status" aria-live="polite" hidden></p>
 	</div>
 	<details class="reading-settings" data-speech-settings>
 		<summary class="reading-icon-button" aria-label="Listening settings" title="Listening settings">
@@ -69,6 +68,7 @@ layout: layouts/base.njk
 		<svg class="focus-enter-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3"/></svg>
 		<svg class="focus-exit-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v5H3m13-5v5h5M3 16h5v5m8 0v-5h5"/></svg>
 	</button>
+	<p class="reading-tool-status" data-speech-status role="status" aria-live="polite" hidden></p>
 </div>
 
 {%- set tocItems = content | toc %}

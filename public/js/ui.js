@@ -110,11 +110,36 @@
 		});
 	}
 
+	var codeBlocks = [];
+
+	function updateCodeBlockOverflow(block) {
+		var hasOverflow = block.pre.scrollWidth > block.pre.clientWidth + 1;
+		var atEnd = block.pre.scrollLeft + block.pre.clientWidth >= block.pre.scrollWidth - 1;
+		block.wrap.classList.toggle("has-horizontal-overflow", hasOverflow);
+		block.wrap.classList.toggle("is-scrolled-to-end", !hasOverflow || atEnd);
+
+		var background = window.getComputedStyle(block.pre).backgroundColor;
+		if (hasOverflow && background !== "rgba(0, 0, 0, 0)") {
+			block.wrap.style.setProperty("--code-block-background", background);
+		} else {
+			block.wrap.style.removeProperty("--code-block-background");
+		}
+	}
+
+	function updateCodeBlockOverflows() {
+		codeBlocks.forEach(updateCodeBlockOverflow);
+	}
+
 	document.querySelectorAll("[data-pagefind-body] pre").forEach(function (pre) {
 		var wrap = document.createElement("div");
 		wrap.className = "code-block";
 		pre.parentNode.insertBefore(wrap, pre);
 		wrap.appendChild(pre);
+		var block = { wrap: wrap, pre: pre };
+		codeBlocks.push(block);
+		pre.addEventListener("scroll", function () {
+			updateCodeBlockOverflow(block);
+		}, { passive: true });
 
 		var btn = document.createElement("button");
 		btn.type = "button";
@@ -122,6 +147,11 @@
 		btn.textContent = "Copy";
 		btn.setAttribute("aria-label", "Copy code to clipboard");
 		wrap.insertBefore(btn, pre);
+
+		var scrollHint = document.createElement("span");
+		scrollHint.className = "code-scroll-hint";
+		scrollHint.textContent = "Swipe horizontally";
+		wrap.parentNode.insertBefore(scrollHint, wrap.nextSibling);
 
 		btn.addEventListener("click", function () {
 			var code = pre.querySelector("code");
@@ -138,6 +168,14 @@
 			});
 		});
 	});
+
+	if (codeBlocks.length) {
+		window.addEventListener("resize", updateCodeBlockOverflows);
+		updateCodeBlockOverflows();
+		if (document.fonts && document.fonts.ready) {
+			document.fonts.ready.then(updateCodeBlockOverflows);
+		}
+	}
 
 	document.querySelectorAll("form.signup-form").forEach(function (form) {
 		var status = form.querySelector(".signup-status");

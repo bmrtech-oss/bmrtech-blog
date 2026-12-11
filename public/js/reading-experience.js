@@ -21,7 +21,7 @@
 	var speech = window.speechSynthesis;
 	var Utterance = window.SpeechSynthesisUtterance;
 	var playbackControls = readAloud.querySelector("[data-playback-controls]");
-	var status = readAloud.querySelector("[data-speech-status]");
+	var status = tools.querySelector("[data-speech-status]");
 
 	function setStatus(message) {
 		status.textContent = message;
