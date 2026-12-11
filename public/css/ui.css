@@ -10,8 +10,8 @@
 	--line: #e2e6ea;
 	--radius: 0.75rem;
 	--shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 6px 18px rgba(16, 24, 40, 0.06);
-	--font-ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-	--font-read: Charter, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+	--font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+	--font-read: var(--font-ui);
 	--text-color-link: #0b5cad;
 	--text-color-link-visited: #5a3d9a;
 }
@@ -498,7 +498,7 @@ body.focus-reading .post-article > .links-nextprev {
 /* Table of contents */
 .toc {
 	font-family: var(--font-ui);
-	font-size: 0.95rem;
+	font-size: 1.0625rem;
 	background: var(--surface);
 	border: 1px solid var(--line);
 	border-radius: var(--radius);
@@ -532,7 +532,7 @@ body.focus-reading .post-article > .links-nextprev {
 		max-height: calc(100vh - 8rem);
 		overflow-y: auto;
 		margin: 0;
-		font-size: 0.85rem;
+		font-size: 1rem;
 	}
 }
 
