@@ -7,7 +7,7 @@ date: 2026-12-16
 draft: false
 tags:
   - AI Engineering
-  - System Design
+  - Systems Design
   - Platform Engineering
 ---
 --- 
